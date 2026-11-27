@@ -2,25 +2,20 @@ import speech_recognition as sr
 import webbrowser
 import pyttsx3
 import musicLib
+import websites
 
 recognizer = sr.Recognizer()
 tts = pyttsx3.init()
 
 def processCMD(c):
-    if "open google" in c.lower():
-        webbrowser.open("https://google.com")
-    elif "open instagram" in c.lower():
-        webbrowser.open("https://instagram.com")
-    elif "open youtube" in c.lower():
-            webbrowser.open("https://youtube.com")
-    elif "open discord" in c.lower():
-            webbrowser.open("https://discord.com")
-    elif "open facebook" in c.lower():
-            webbrowser.open("https://facebook.com")    
+    if c.lower().startswith("open"):
+        site = c.lower().split(" ")[1]
+        sitelink = websites.Yoursites[site]
+        webbrowser.open(sitelink)
     elif c.lower().startswith("play"):
         song = c.lower().split(" ")[1]
         link = musicLib.music[song]
-        webbrowser.ope(link)
+        webbrowser.open(link)
 
 def speak(text):
     tts.say(text)
