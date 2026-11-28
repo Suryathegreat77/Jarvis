@@ -6,6 +6,7 @@ import websites
 from datetime import datetime
 import random
 import random_replies
+import pyjokes
 
 recognizer = sr.Recognizer()
 tts = pyttsx3.init()
@@ -30,6 +31,9 @@ def processCMD(c):
         now = datetime.now()
         date = now.strftime("%A, %d %B")
         speak(f"Today is {date}")
+        return
+    elif "joke" in c.lower():
+        speak(pyjokes.get_joke())
         return
 
     for keyword, options in random_replies.replies.items():
