@@ -1,3 +1,25 @@
 Yoursites = {
-    "YOur site name" : "your site link!"
-}
+"Google": "https://google.com",
+"YouTube": "https://www.youtube.com",
+"Facebook": "https://facebook.com",
+"Instagram": "https://www.instagram.com",
+"X": "https://x.com",
+"WhatsApp": "https://whatsapp.com",
+"Wikipedia": "https://wikipedia.org",
+"Amazon": "https://amazon.com",
+"Reddit": "https://reddit.com",
+"Netflix": "https://netflix.com",
+"LinkedIn": "https://linkedin.com",
+"GitHub": "https://github.com",
+"Spotify": "https://spotify.com",
+"Pinterest": "https://pinterest.com",
+"Twitch": "https://twitch.tv",
+"Zoom": "https://zoom.us",
+"eBay": "https://ebay.com",
+"Discord": "https://discord.com",
+"Canva": "https://canva.com",
+"Stack Overflow": "https://stackoverflow.com",
+"IMDb": "https://imdb.com",
+"PayPal": "https://paypal.com",
+"Quora": "https://www.quora.com"
+  }
