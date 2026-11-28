@@ -26,7 +26,7 @@ def processCMD(c):
             speak("I don't know that website!")
         return
     elif c.lower().startswith("play"):
-        words = c.lower().split(" ")[1]
+        words = c.lower().split(" ")
         words.remove("play")
         song = " ".join(words)
         link = musicLib.music.get(song)
@@ -54,6 +54,8 @@ def processCMD(c):
         if keyword in c.lower():
             speak(random.choice(options))
             return
+    
+    speak(random.choice(random_replies.fallback))
 
 if __name__ == "__main__":
     speak("Initializing Jarvis....")
@@ -65,7 +67,7 @@ if __name__ == "__main__":
         try:
             with sr.Microphone() as source:
                 print("Listening.....")
-                audio = r.listen(source, timeout = 2, phrase_time_limit = 1)
+                audio = r.listen(source, timeout = 5, phrase_time_limit = 3)
             command  = r.recognize_google(audio)
             if (command.lower() == "jarvis"):
                 speak("Yes Sir!")

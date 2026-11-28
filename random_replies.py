@@ -23,18 +23,6 @@ replies = {
         "Have a pleasant rest of your day.",
         "Very well. I shall be here when you return."
     ],
-    "yes": [
-        "Very well. Proceeding now.",
-        "Understood. Right away.",
-        "Certainly. Consider it done.",
-        "Of course."
-    ],
-    "no": [
-        "Understood. Standing by.",
-        "Very well, I shall leave that be.",
-        "Noted. Let me know should you reconsider.",
-        "As you wish."
-    ],
     "sorry": [
         "No apology necessary.",
         "Please, think nothing of it.",
@@ -42,3 +30,10 @@ replies = {
         "There is no need to apologize."
     ]
 }
+
+fallback = [
+    "I am afraid I did not quite catch that. Could you clarify?",
+    "Apologies, that seems to have escaped me. Mind rephrasing?",
+    "I am not entirely certain what you mean. Care to elaborate?",
+    "That falls slightly outside my current understanding. Try another angle?"
+]
