@@ -76,7 +76,7 @@ if __name__ == "__main__":
 
                 with sr.Microphone() as source:
                     print("Listening....")
-                    audio = r.listen(source)
+                    audio = r.listen(source,  timeout = 5)
                     command = r.recognize_google(audio)
 
                     processCMD(command)
