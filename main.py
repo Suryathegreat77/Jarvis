@@ -4,6 +4,8 @@ import pyttsx3
 import musicLib
 import websites
 from datetime import datetime
+import random
+import random_replies
 
 recognizer = sr.Recognizer()
 tts = pyttsx3.init()
@@ -13,18 +15,27 @@ def processCMD(c):
         site = c.lower().split(" ")[1]
         sitelink = websites.Yoursites[site]
         webbrowser.open(sitelink)
+        return
     elif c.lower().startswith("play"):
         song = c.lower().split(" ")[1]
         link = musicLib.music[song]
         webbrowser.open(link)
+        return
     elif "time" in c.lower():
         now = datetime.now()
         current_time = now.strftime("%I:%M %p")
         speak(f"It is {current_time}")
+        return
     elif "date" in c.lower():
         now = datetime.now()
         date = now.strftime("%A, %d %B")
         speak(f"Today is {date}")
+        return
+
+    for keyword, options in random_replies.replies.items():
+        if keyword in c.lower():
+            speak(random.choice(options))
+            return
 
 def speak(text):
     tts.say(text)
@@ -43,7 +54,7 @@ if __name__ == "__main__":
                 audio = r.listen(source, timeout = 2, phrase_time_limit = 1)
             command  = r.recognize_google(audio)
             if (command.lower() == "jarvis"):
-                speak("Yes Sir")
+                speak("Yes Sir!")
 
                 with sr.Microphone() as source:
                     print("Listening....")
