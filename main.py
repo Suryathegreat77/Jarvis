@@ -26,9 +26,11 @@ def processCMD(c):
             speak("I don't know that website!")
         return
     elif c.lower().startswith("play"):
-        song = c.lower().split(" ")[1]
-        link = musicLib.music[song]
-        if sitelink:
+        words = c.lower().split(" ")[1]
+        words.remove("play")
+        song = " ".join(words)
+        link = musicLib.music.get(song)
+        if link:
             webbrowser.open(link)
         else:
             speak("I couldn't find that song!")
