@@ -18,7 +18,9 @@ def speak(text):
 
 def processCMD(c):
     if c.lower().startswith("open"):
-        site = c.lower().split(" ")[1]
+        words = c.lower().split(" ")
+        words.remove("open")
+        site = " ".join(words)
         sitelink = websites.Yoursites.get(site)
         if sitelink:
             webbrowser.open(sitelink)
