@@ -11,17 +11,29 @@ import pyjokes
 recognizer = sr.Recognizer()
 tts = pyttsx3.init()
 
+
+def speak(text):
+    tts.say(text)
+    tts.runAndWait()
+
 def processCMD(c):
     if c.lower().startswith("open"):
         site = c.lower().split(" ")[1]
-        sitelink = websites.Yoursites[site]
-        webbrowser.open(sitelink)
+        sitelink = websites.Yoursites.get(site)
+        if sitelink:
+            webbrowser.open(sitelink)
+        else:
+            speak("I don't know that website!")
         return
     elif c.lower().startswith("play"):
         song = c.lower().split(" ")[1]
         link = musicLib.music[song]
-        webbrowser.open(link)
+        if sitelink:
+            webbrowser.open(link)
+        else:
+            speak("I couldn't find that song!")
         return
+    
     elif "time" in c.lower():
         now = datetime.now()
         current_time = now.strftime("%I:%M %p")
@@ -40,10 +52,6 @@ def processCMD(c):
         if keyword in c.lower():
             speak(random.choice(options))
             return
-
-def speak(text):
-    tts.say(text)
-    tts.runAndWait()
 
 if __name__ == "__main__":
     speak("Initializing Jarvis....")
