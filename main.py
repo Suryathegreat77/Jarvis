@@ -3,6 +3,7 @@ import webbrowser
 import pyttsx3
 import musicLib
 import websites
+from datetime import datetime
 
 recognizer = sr.Recognizer()
 tts = pyttsx3.init()
@@ -16,6 +17,14 @@ def processCMD(c):
         song = c.lower().split(" ")[1]
         link = musicLib.music[song]
         webbrowser.open(link)
+    elif "time" in c.lower():
+        now = datetime.now()
+        current_time = now.strftime("%I:%M %p")
+        speak(f"It is {current_time}")
+    elif "date" in c.lower():
+        now = datetime.now()
+        date = now.strftime("%A, %d %B")
+        speak(f"Today is {date}")
 
 def speak(text):
     tts.say(text)
