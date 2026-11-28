@@ -17,7 +17,7 @@ def speak(text):
     tts.runAndWait()
 
 def processCMD(c):
-    if c.lower().startswith("open"):
+    if c.lower().split(" ")[0] == "open":
         words = c.lower().split(" ")
         words.remove("open")
         site = " ".join(words)
@@ -27,7 +27,7 @@ def processCMD(c):
         else:
             speak("I don't know that website!")
         return
-    elif c.lower().startswith("play"):
+    elif c.lower().split(" ")[0] == "play":
         words = c.lower().split(" ")
         words.remove("play")
         song = " ".join(words)
@@ -69,9 +69,10 @@ if __name__ == "__main__":
         try:
             with sr.Microphone() as source:
                 print("Listening.....")
+                r.adjust_for_ambient_noise(source)
                 audio = r.listen(source, timeout = 5, phrase_time_limit = 3)
             command  = r.recognize_google(audio)
-            if (command.lower() == "jarvis"):
+            if "jarvis" in command.lower():
                 speak("Yes Sir!")
 
                 with sr.Microphone() as source:
