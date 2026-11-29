@@ -9,8 +9,6 @@ import random_replies
 import pyjokes
 import wikipedia
 
-recognizer = sr.Recognizer()
-
 def speak(text):
     tts = pyttsx3.init()    
     tts.say(text)
@@ -97,7 +95,6 @@ if __name__ == "__main__":
         try:
             with sr.Microphone() as source:
                 print("Listening.....")
-                r.adjust_for_ambient_noise(source)
                 audio = r.listen(source, timeout = 5, phrase_time_limit = 3)
             command  = r.recognize_google(audio)
             if "jarvis" in command.lower():
