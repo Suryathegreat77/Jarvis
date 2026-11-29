@@ -54,7 +54,14 @@ def processCMD(c):
     elif "joke" in c.lower():
         speak(pyjokes.get_joke())
         return
-    
+
+    elif c.lower().startswith("search"):
+        words = c.lower().split(" ")
+        words.remove("search")
+        search = "+".join(words)
+        webbrowser.open("https://www.google.com/search?q=" + search)
+        return
+
     elif c.lower().startswith(("who is", "what is", "tell me about")):
         topic = c.lower()
         topic = topic.replace("who is", "")
@@ -100,8 +107,8 @@ if __name__ == "__main__":
 
                     processCMD(command)
 
-            if "good bye" in command.lower() or "bye" in command.lower() or "exit" in command.lower() or "see you later" in command.lower():
-                break
+                if "good bye" in command.lower() or "bye" in command.lower() or "exit" in command.lower() or "see you later" in command.lower():
+                    break
 
         except Exception as e:
             print(f"Error: {e}")
