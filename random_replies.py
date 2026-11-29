@@ -28,7 +28,15 @@ replies = {
         "Please, think nothing of it.",
         "Quite alright. Shall we continue?",
         "There is no need to apologize."
-    ]
+    ],
+    "exit": [
+    "Shutting down. Goodbye.",
+    "Very well. Until next time."
+    ],
+    "see you later": [
+        "See you later. Take care.",
+        "I shall be here when you return."
+    ],
 }
 
 fallback = [

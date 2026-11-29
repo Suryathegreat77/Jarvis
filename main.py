@@ -86,10 +86,13 @@ def processCMD(c):
 
 if __name__ == "__main__":
     speak("Initializing Jarvis....")
-    
-    while True:
-        r = sr.Recognizer()
 
+    r = sr.Recognizer()
+
+    with sr.Microphone() as source:
+        r.adjust_for_ambient_noise(source)
+
+    while True:
         print("Recognizing.....")
         try:
             with sr.Microphone() as source:

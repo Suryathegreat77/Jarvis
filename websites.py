@@ -19,7 +19,7 @@ Yoursites = {
 "discord": "https://discord.com",
 "canva": "https://canva.com",
 "stack overflow": "https://stackoverflow.com",
-"imbd": "https://imdb.com",
+"imdb": "https://imdb.com",
 "paypal": "https://paypal.com",
 "quora": "https://www.quora.com"
   }
