@@ -7,10 +7,10 @@ from datetime import datetime
 import random
 import random_replies
 import pyjokes
+import wikipedia
 
 recognizer = sr.Recognizer()
 tts = pyttsx3.init()
-
 
 def speak(text):
     tts.say(text)
@@ -27,6 +27,7 @@ def processCMD(c):
         else:
             speak("I don't know that website!")
         return
+    
     elif c.lower().split(" ")[0] == "play":
         words = c.lower().split(" ")
         words.remove("play")
@@ -43,13 +44,28 @@ def processCMD(c):
         current_time = now.strftime("%I:%M %p")
         speak(f"It is {current_time}")
         return
+    
     elif "date" in c.lower():
         now = datetime.now()
         date = now.strftime("%A, %d %B")
         speak(f"Today is {date}")
         return
+    
     elif "joke" in c.lower():
         speak(pyjokes.get_joke())
+        return
+    
+    elif c.lower().startswith("who is", "what is", "tell me about"):
+        topic = c.lower()
+        topic = topic.replace("who is", "")
+        topic = topic.replace("what is", "")
+        topic = topic.replace("tell me about", "")
+        topic = topic.strip()
+        try:
+            ans = wikipedia.summary(topic, sentence = 2)
+            speak(ans)
+        except:
+            speak("I couldn't find that!")
         return
 
     for keyword, options in random_replies.replies.items():
