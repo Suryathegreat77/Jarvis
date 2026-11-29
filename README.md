@@ -46,7 +46,11 @@ A voice assistant I made in Python. You say "Jarvis", it says "Yes Sir!", and th
     }
    
    ```
-4. Run main.py and then wait for "Initializing Jarvis" and say "jarvis" 
+4. Run main.py and then wait for "Initializing Jarvis" and say "jarvis"
+
+## Two ways to run it
+- Voice mode (needs a mic): `python main.py`
+- Text mode (type your commands): `python text_mode.py`
 
 ## Problems I know about
 - Wikipedia reads 10 sentences and i can't interrupt it!! (Ctrl + C stops it)
