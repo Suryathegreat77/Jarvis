@@ -10,6 +10,7 @@ import pyjokes
 import wikipedia
 
 def speak(text):
+    print(f"Jarvis: {text}")
     tts = pyttsx3.init()    
     tts.say(text)
     tts.runAndWait()
@@ -21,6 +22,7 @@ def processCMD(c):
         site = " ".join(words)
         sitelink = websites.Yoursites.get(site)
         if sitelink:
+            speak(f"Opening {site}")
             webbrowser.open(sitelink)
         else:
             speak("I don't know that website!")
@@ -30,9 +32,10 @@ def processCMD(c):
         words = c.lower().split(" ")
         words.remove("play")
         song = " ".join(words)
-        link = musicLib.music.get(song)
-        if link:
-            webbrowser.open(link)
+        songlink = musicLib.music.get(song)
+        if songlink:
+            speak(f"Playing {song}")
+            webbrowser.open(songlink)
         else:
             speak("I couldn't find that song!")
         return
