@@ -26,6 +26,7 @@ A voice assistant I made in Python. You say "Jarvis", it says "Yes Sir!", and th
 - `websites.py`: my dictionary of websites
 - `musicLib.py`: my dictionary of songs
 - `random_replies.py`: the replies for chatting
+- `text_mode.py`: text mode for jarvis
 
 ## How to run it
 1. Install Python 3
