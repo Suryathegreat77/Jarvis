@@ -55,16 +55,18 @@ def processCMD(c):
         speak(pyjokes.get_joke())
         return
     
-    elif c.lower().startswith("who is", "what is", "tell me about"):
+    elif c.lower().startswith(("who is", "what is", "tell me about")):
         topic = c.lower()
         topic = topic.replace("who is", "")
         topic = topic.replace("what is", "")
         topic = topic.replace("tell me about", "")
         topic = topic.strip()
         try:
-            ans = wikipedia.summary(topic, sentence = 2)
+            ans = wikipedia.summary(topic, sentences = 2)
             speak(ans)
-        except:
+        except wikipedia.exceptions.DisambiguationError:
+            speak("That could mean a few things. Be more specific!")
+        except wikipedia.exceptions.PageError:
             speak("I couldn't find that!")
         return
 
