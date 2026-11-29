@@ -1,6 +1,6 @@
 Yoursites = {
 "google": "https://google.com",
-"youTube": "https://www.youtube.com",
+"youtube": "https://www.youtube.com",
 "facebook": "https://facebook.com",
 "instagram": "https://www.instagram.com",
 "x": "https://x.com",

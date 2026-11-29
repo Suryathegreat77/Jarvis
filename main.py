@@ -10,9 +10,9 @@ import pyjokes
 import wikipedia
 
 recognizer = sr.Recognizer()
-tts = pyttsx3.init()
 
 def speak(text):
+    tts = pyttsx3.init()    
     tts.say(text)
     tts.runAndWait()
 
