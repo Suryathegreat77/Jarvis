@@ -61,3 +61,4 @@ A voice assistant I made in Python. Tell it what to do.
 - memory that saves between runs
 - Weather
 - Keep listening without saying "Jarvis" every time
+- Overall better!
