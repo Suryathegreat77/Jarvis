@@ -1,5 +1,5 @@
 # Jarvis
-A voice assistant I made in Python. You say "Jarvis", it says "Yes Sir!", and then you tell it what to do.
+A voice assistant I made in Python. Tell it what to do.
 
 ## What it can do
 - open websites
@@ -54,11 +54,10 @@ A voice assistant I made in Python. You say "Jarvis", it says "Yes Sir!", and th
 - Text mode (type your commands): `python text_mode.py`
 
 ## Problems I know about
-- Wikipedia reads 10 sentences and i can't interrupt it!! (Ctrl + C stops it)
 - Speech recognition sometimes hears words wrong...
 - It needs internet for speech recognition
 
 ## What I want to add next
 - memory that saves between runs
--  Weather
+- Weather
 - Keep listening without saying "Jarvis" every time

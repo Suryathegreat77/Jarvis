@@ -60,6 +60,7 @@ def processCMD(c):
         words = c.lower().split(" ")
         words.remove("search")
         search = "+".join(words)
+        speak("searching it up...")
         webbrowser.open("https://www.google.com/search?q=" + search)
         return
 
@@ -70,7 +71,7 @@ def processCMD(c):
         topic = topic.replace("tell me about", "")
         topic = topic.strip()
         try:
-            ans = wikipedia.summary(topic, sentences = 10)
+            ans = wikipedia.summary(topic, sentences = 2)
             speak(ans)
         except wikipedia.exceptions.DisambiguationError:
             speak("That could mean a few things. Be more specific!")
