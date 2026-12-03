@@ -1,6 +1,15 @@
 # Jarvis
 A voice assistant I made in Python. Tell it what to do.
 
+## Download (no Python needed)
+Go to the [Releases](https://github.com/Suryathegreat77/Jarvis/releases/tag/v1.0) page and download:
+
+* `main.exe`: voice mode (needs a mic)
+* `text_mode.exe`: text mode (you type your commands)
+
+Windows might show a warning because the app is new and not signed. Click "More info" and then "Run anyway".
+
+
 ## What it can do
 - open websites
 - Play songs from my own list
@@ -55,10 +64,10 @@ A voice assistant I made in Python. Tell it what to do.
 
 ## Problems I know about
 - Speech recognition sometimes hears words wrong...
-- It needs internet for speech recognition
+- It needs internet for speech recognition..
+- You have to say "Jarvis" before every command.....
 
 ## What I want to add next
 - memory that saves between runs
-- Weather
 - Keep listening without saying "Jarvis" every time
 - Overall better!
